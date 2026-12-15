@@ -1,0 +1,53 @@
+# Tugas Besar EL 3010 Pengolahan Sinyal Digital (2026)
+
+**Judul:** Peningkatan Kualitas Suara Menggunakan Analisis Spektral dan Filter Digital
+
+## Struktur Folder
+
+```text
+.
+├── audio/
+│   ├── raw/          # Rekaman asli (speech bersih & speech dengan ambient noise)
+│   ├── noisy/        # Sinyal campuran (white noise, pink noise, ambient)
+│   └── enhanced/     # Sinyal hasil filtering
+├── figures/          # Hasil plot (waktu, FFT, spektrogram, respons filter)
+├── report/           # Draft dan file PDF laporan
+├── src/              # Kode MATLAB (.m)
+└── 1795146901584_1_Tugas-Besar-Sem-I-2627-rev (1).pdf
+```
+
+## Checklist Progress
+
+### Bagian A: Data Acquisition & Baseline Analysis
+- [ ] Rekam suara *speech* bersih (kalimat perkenalan + jeda diam singkat di awal/akhir)
+- [ ] Baca audio (`audioread`) dan plot domain waktu (waktu vs amplituda)
+- [ ] Hitung FFT dan plot spektrum magnituda (dB) dengan `fftshift`
+- [ ] Buat spektrogram (`spectrogram`) dengan variasi panjang/tipe window ($f_{\min} = 50\text{ Hz}$, overlap 50%)
+- [ ] Identifikasi rentang frekuensi suara ($f_{\text{low}}$ dan $f_{\text{high}}$)
+
+### Bagian B: Noise Generation & Signal Corruption
+- [ ] Generate *white noise* (`randn`) dan *pink noise* (`pinknoise`) serta normalisasi daya
+- [ ] Campurkan noise ke *speech* pada SNR 0 dB dan 6 dB
+- [ ] Dengarkan (`soundsc`) dan catat perbedaan persepsi
+- [ ] Rekam ulang *speech* bersama noise ambient nyata (AC/kipas angin/outdoor)
+
+### Bagian C: Filter Design & Implementation
+- [ ] Desain Bandpass Filter Butterworth (`butter`) berdasarkan $[f_{\text{low}}, f_{\text{high}}]$
+- [ ] Uji pengaruh orde filter (mulai dari $N = 2$)
+- [ ] Plot respons frekuensi filter (magnituda & fasa) dengan `freqz`
+- [ ] Terapkan `filter` ke `noisy_speech_white`, `noisy_speech_pink`, dan `noisy_speech_ambient`
+
+### Bagian D: Performance Evaluation
+- [ ] Plot perbandingan spektrogram `noisy_speech_white` vs `enhanced_speech_white`
+- [ ] Evaluasi kualitas subjektif (audio bersih, noisy, dan hasil filter untuk ketiga jenis noise)
+- [ ] Hitung $\text{SNR}_{\text{imp}} = \text{SNR}_{\text{enhanced}} - \text{SNR}_{\text{noisy}}$
+
+### Laporan & Pengumpulan
+- [ ] Pendahuluan
+- [ ] Metodologi (setup perekaman, $F_s$, durasi, penentuan $f_{\text{low}}$ & $f_{\text{high}}$)
+- [ ] Hasil dan Analisis (semua plot domain waktu, FFT, spektrogram, respons filter)
+- [ ] Diskusi (4 pertanyaan spesifikasi)
+- [ ] Kesimpulan
+- [ ] Lampiran: kode MATLAB (`.m`) lengkap dengan komentar
+- [ ] Lampiran: 7 file audio (1 bersih, 3 noisy, 3 enhanced)
+- [ ] Export laporan PDF & compress seluruh berkas untuk dikumpulkan

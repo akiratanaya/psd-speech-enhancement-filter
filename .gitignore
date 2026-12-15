@@ -1,0 +1,31 @@
+# MATLAB temporary & autosave files
+*.asv
+*.autosave
+*.m~
+*.mat~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE temporary files
+*.swp
+*.swo
+*~
+
+# Report build artifacts (LaTeX / Office temp)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+~$*
+
+# Submission archives
+*.zip
+*.rar
