@@ -32,10 +32,10 @@
 - [x] Rekam ulang *speech* bersama noise ambient nyata (`my_speech_ambient.wav`, estimasi SNR ~5,7 dB)
 
 ### Bagian C: Filter Design & Implementation
-- [ ] Desain Bandpass Filter Butterworth (`butter`) berdasarkan $[f_{\text{low}}, f_{\text{high}}]$
-- [ ] Uji pengaruh orde filter (mulai dari $N = 2$)
-- [ ] Plot respons frekuensi filter (magnituda & fasa) dengan `freqz`
-- [ ] Terapkan `filter` ke `noisy_speech_white`, `noisy_speech_pink`, dan `noisy_speech_ambient`
+- [x] Desain Bandpass Filter Butterworth (`butter`) berdasarkan $[80\text{ Hz}, 3400\text{ Hz}]$
+- [x] Uji pengaruh orde filter ($N = 2, 4, 6$ → orde bandpass $4, 8, 12$; dipilih $N = 4$)
+- [x] Plot respons frekuensi filter (magnituda & fasa) dengan `freqz`
+- [x] Terapkan `filter` ke `noisy_speech_white`, `noisy_speech_pink`, dan `noisy_speech_ambient`
 
 ### Bagian D: Performance Evaluation
 - [ ] Plot perbandingan spektrogram `noisy_speech_white` vs `enhanced_speech_white`
