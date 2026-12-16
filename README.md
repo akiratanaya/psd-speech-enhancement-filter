@@ -19,11 +19,11 @@
 ## Checklist Progress
 
 ### Bagian A: Data Acquisition & Baseline Analysis
-- [ ] Rekam suara *speech* bersih (kalimat perkenalan + jeda diam singkat di awal/akhir)
-- [ ] Baca audio (`audioread`) dan plot domain waktu (waktu vs amplituda)
-- [ ] Hitung FFT dan plot spektrum magnituda (dB) dengan `fftshift`
-- [ ] Buat spektrogram (`spectrogram`) dengan variasi panjang/tipe window ($f_{\min} = 50\text{ Hz}$, overlap 50%)
-- [ ] Identifikasi rentang frekuensi suara ($f_{\text{low}}$ dan $f_{\text{high}}$)
+- [x] Rekam suara *speech* bersih (kalimat perkenalan + jeda diam singkat di awal/akhir) — `Fs = 16000 Hz`, mono, 16-bit
+- [x] Baca audio (`audioread`) dan plot domain waktu (waktu vs amplituda)
+- [x] Hitung FFT dan plot spektrum magnituda (dB) dengan `fftshift`
+- [x] Buat spektrogram (`spectrogram`) dengan variasi panjang/tipe window ($f_{\min} = 50\text{ Hz}$, overlap 50%)
+- [x] Identifikasi rentang frekuensi suara ($f_{\text{low}} = 80\text{ Hz}$ dan $f_{\text{high}} = 3400\text{ Hz}$)
 
 ### Bagian B: Noise Generation & Signal Corruption
 - [ ] Generate *white noise* (`randn`) dan *pink noise* (`pinknoise`) serta normalisasi daya
