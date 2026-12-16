@@ -1,23 +1,43 @@
-script_dir = fileparts(mfilename('fullpath'));
-audio_path = fullfile(script_dir, '..', 'audio', 'raw', 'my_speech_clean.wav');
-[x, Fs] = audioread(audio_path);
-N = length(x);
-t = (0:N-1) / Fs;
+% Tugas Besar EL 3010 Pengolahan Sinyal Digital
+% Bagian A: Baca rekaman suara bersih, cek domain waktu, FFT, dan spektrogram
+% Akira Kenji Tanaya - 13224046
 
-fprintf('Fs = %d Hz, Durasi = %.2f detik\n', Fs, N/Fs);
+clear; close all; clc; % bersihin variabel lama, tutup jendela plot, bersihin command window
 
-figure; 
+% ambil lokasi folder script ini supaya path audio tetap ketemu dari folder mana aja
+folder_src = fileparts(mfilename('fullpath'));
+file_clean = fullfile(folder_src, '..', 'audio', 'raw', 'my_speech_clean.wav');
+
+% baca file audio -> x = data amplituda suara, Fs = frekuensi sampling (16000 Hz)
+[x, Fs] = audioread(file_clean);
+x = x - mean(x); % buang DC offset kalau ada biar sinyal simetris di 0
+
+N = length(x);       % total jumlah sampel
+t = (0:N-1) / Fs;    % sumbu waktu dalam detik (tiap 1 sampel jaraknya 1/Fs detik)
+
+fprintf('Fs = %d Hz, jumlah sampel = %d, durasi = %.2f detik\n', Fs, N, N/Fs);
+
+%% 1. Plot Domain Waktu
+% buat lihat bentuk gelombang suara: kapan diam, kapan mulai ngomong, dan cek gak clipping
+figure;
 plot(t, x);
-grid on; 
+grid on;
 xlabel('Waktu (s)');
 ylabel('Amplituda');
-title('sinyal Speech Bersih - Domain Waktu');
+title('Sinyal Speech Bersih - Domain Waktu');
 
-X= fft(x);
+%% 2. Analisis Domain Frekuensi (FFT)
+% hitung FFT seluruh sinyal untuk tahu kandungan frekuensinya
+X = fft(x);
+
+% geser frekuensi 0 Hz ke tengah supaya simetris dari -Fs/2 sampai +Fs/2
 X_shift = fftshift(X);
 
-f=(-N/2:N/2-1)*(Fs/N);
-mag_dB= 20 * log10(abs(X_shift)/N + eps);
+% bikin sumbu frekuensi dari -Fs/2 sampai +Fs/2 (resolusi = Fs/N)
+f = (-N/2 : N/2 - 1) * (Fs / N);
+
+% ubah magnituda ke skala dB; + eps biar gak pernah kena log10(0) = -Inf
+mag_dB = 20 * log10(abs(X_shift)/N + eps);
 
 figure;
 plot(f, mag_dB);
@@ -27,11 +47,13 @@ ylabel('Magnituda (dB)');
 title('Spektrum Magnituda FFT Sinyal Speech');
 xlim([-Fs/2 Fs/2]);
 
-%% Bagian A.4: Analisis Domain Waktu-Frekuensi (Spektrogram)
-f_min = 50;
-L_min = Fs / f_min;   % 16000 / 50 = 320 sampel (20 ms)
+%% 3. Analisis Domain Waktu-Frekuensi (Spektrogram)
+% frekuensi terendah yg mau dilihat = 50 Hz -> 1 periode = 1/50 = 20 ms
+% di Fs = 16000 Hz, panjang window minimal = 16000 * 0.02 = 320 sampel
+% overlap dipakai 50% (setengah panjang window) biar transisi antar frame halus
 
-% --- 1. Variasi Panjang Window (Hamming, overlap 50%) ---
+% a) Coba variasi panjang window (320, 640, 1024) pakai Hamming
+% makin panjang window -> resolusi frekuensi makin tajam, tapi resolusi waktu agak kabur
 figure;
 subplot(1, 3, 1);
 spectrogram(x, hamming(320), 160, 1024, Fs, 'yaxis');
@@ -45,7 +67,8 @@ subplot(1, 3, 3);
 spectrogram(x, hamming(1024), 512, 2048, Fs, 'yaxis');
 title('Hamming L = 1024 (64 ms)');
 
-% --- 2. Variasi Tipe Window (L = 640, overlap 50%) ---
+% b) Coba variasi tipe window (Rectangular, Hann, Hamming) dengan L = 640
+% buat bandingin efek spectral leakage (Rectangular biasanya bocor vertikal)
 figure;
 subplot(1, 3, 1);
 spectrogram(x, rectwin(640), 320, 2048, Fs, 'yaxis');
@@ -59,7 +82,8 @@ subplot(1, 3, 3);
 spectrogram(x, hamming(640), 320, 2048, Fs, 'yaxis');
 title('Hamming (L = 640)');
 
-% --- 3. Spektrogram Utama untuk Laporan ---
+% c) Spektrogram utama yg dipakai buat baca rentang frekuensi suara (f_low dan f_high)
+% dari hasil pengamatan FFT & spektrogram: energi utama suara ada di ~80 Hz - 3400 Hz
 figure;
 spectrogram(x, hamming(640), 320, 2048, Fs, 'yaxis');
 title('Spektrogram Sinyal Speech Bersih (Hamming, L = 640, Overlap 50%)');
