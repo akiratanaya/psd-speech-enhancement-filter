@@ -38,9 +38,9 @@
 - [x] Terapkan `filter` ke `noisy_speech_white`, `noisy_speech_pink`, dan `noisy_speech_ambient`
 
 ### Bagian D: Performance Evaluation
-- [ ] Plot perbandingan spektrogram `noisy_speech_white` vs `enhanced_speech_white`
-- [ ] Evaluasi kualitas subjektif (audio bersih, noisy, dan hasil filter untuk ketiga jenis noise)
-- [ ] Hitung $\text{SNR}_{\text{imp}} = \text{SNR}_{\text{enhanced}} - \text{SNR}_{\text{noisy}}$
+- [x] Plot perbandingan spektrogram `noisy_speech_white` vs `enhanced_speech_white` (`0 dB` & `6 dB`)
+- [x] Evaluasi kualitas subjektif (audio bersih, noisy, dan hasil filter untuk ketiga jenis noise)
+- [x] Hitung $\text{SNR}_{\text{imp}} = \text{SNR}_{\text{enhanced}} - \text{SNR}_{\text{noisy}}$ (White `+3,63 / +3,67 dB`, Pink `+2,70 / +2,75 dB`, Ambient `+3,12 dB`)
 
 ### Laporan & Pengumpulan
 - [ ] Pendahuluan

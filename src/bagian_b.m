@@ -13,12 +13,14 @@ P_speech = mean(my_speech.^2);
 rng(42);                                   % seed tetap agar hasil konsistentiap di-run
 white_raw = randn(N, 1);                   % white noise sepanjang N
 
-% Buat pink noise via FFT (magnituda ~ 1/sqrt(f))
+% Buat pink noise via FFT (magnituda ~ 1/sqrt(f) pada pita audio >= 20 Hz,
+% setara perilaku fungsi pinknoise MATLAB agar tidak menumpuk di infrasonik < 20 Hz)
 W = fft(randn(N, 1));
 f_bin = (0:N-1)';
 f_bin(f_bin > N/2) = N - f_bin(f_bin > N/2);  % simetri frekuensi FFT
-f_bin(1) = 1;                                 % hindari pembagian dengan 0 (DC)
-pink_raw = real(ifft(W ./ sqrt(f_bin)));
+f_hz = f_bin * (Fs / N);
+f_hz(f_hz < 20) = 20;                         % batas bawah pita audio (20 Hz)
+pink_raw = real(ifft(W ./ sqrt(f_hz)));
 pink_raw = pink_raw - mean(pink_raw);
 
 % Normalisasi agar daya masing-masing noise = 1
