@@ -26,10 +26,10 @@
 - [x] Identifikasi rentang frekuensi suara ($f_{\text{low}} = 80\text{ Hz}$ dan $f_{\text{high}} = 3400\text{ Hz}$)
 
 ### Bagian B: Noise Generation & Signal Corruption
-- [ ] Generate *white noise* (`randn`) dan *pink noise* (`pinknoise`) serta normalisasi daya
-- [ ] Campurkan noise ke *speech* pada SNR 0 dB dan 6 dB
-- [ ] Dengarkan (`soundsc`) dan catat perbedaan persepsi
-- [ ] Rekam ulang *speech* bersama noise ambient nyata (AC/kipas angin/outdoor)
+- [x] Generate *white noise* (`randn`) dan *pink noise* (shaping $1/\sqrt{f}$ via FFT) serta normalisasi daya
+- [x] Campurkan noise ke *speech* pada SNR 0 dB dan 6 dB
+- [x] Dengarkan (`soundsc`) dan catat perbedaan persepsi
+- [x] Rekam ulang *speech* bersama noise ambient nyata (`my_speech_ambient.wav`, estimasi SNR ~5,7 dB)
 
 ### Bagian C: Filter Design & Implementation
 - [ ] Desain Bandpass Filter Butterworth (`butter`) berdasarkan $[f_{\text{low}}, f_{\text{high}}]$
