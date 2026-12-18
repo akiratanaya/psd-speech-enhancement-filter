@@ -43,11 +43,11 @@
 - [x] Hitung $\text{SNR}_{\text{imp}} = \text{SNR}_{\text{enhanced}} - \text{SNR}_{\text{noisy}}$ (White `+3,63 / +3,67 dB`, Pink `+3,60 / +3,61 dB`, Ambient `+3,12 dB`)
 
 ### Laporan & Pengumpulan
-- [ ] Pendahuluan
-- [ ] Metodologi (setup perekaman, $F_s$, durasi, penentuan $f_{\text{low}}$ & $f_{\text{high}}$)
-- [ ] Hasil dan Analisis (semua plot domain waktu, FFT, spektrogram, respons filter)
-- [ ] Diskusi (4 pertanyaan spesifikasi)
-- [ ] Kesimpulan
-- [ ] Lampiran: kode MATLAB (`.m`) lengkap dengan komentar
-- [ ] Lampiran: 7 file audio (1 bersih, 3 noisy, 3 enhanced)
-- [ ] Export laporan PDF & compress seluruh berkas untuk dikumpulkan
+- [x] Pendahuluan
+- [x] Metodologi (setup perekaman, $F_s$, durasi, penentuan $f_{\text{low}}$ & $f_{\text{high}}$)
+- [x] Hasil dan Analisis (semua plot domain waktu, FFT, spektrogram, respons filter)
+- [x] Diskusi (4 pertanyaan spesifikasi)
+- [x] Kesimpulan
+- [x] Lampiran: kode MATLAB (`.m`) lengkap dengan komentar
+- [x] Lampiran: 7 file audio utama + data tambahan 6 dB
+- [x] Export laporan PDF, video presentasi, & compress seluruh berkas ke `.zip` di `deliverables/`

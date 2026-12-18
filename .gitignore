@@ -26,6 +26,9 @@ desktop.ini
 *.toc
 ~$*
 
-# Submission archives
+# Submission archives & large deliverables/videos
 *.zip
 *.rar
+*.mp4
+deliverables/
+video/
