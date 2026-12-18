@@ -26,7 +26,7 @@
 - [x] Identifikasi rentang frekuensi suara ($f_{\text{low}} = 80\text{ Hz}$ dan $f_{\text{high}} = 3400\text{ Hz}$)
 
 ### Bagian B: Noise Generation & Signal Corruption
-- [x] Generate *white noise* (`randn`) dan *pink noise* (shaping $1/\sqrt{f}$ via FFT) serta normalisasi daya
+- [x] Generate *white noise* (`randn`) dan *pink noise* (`pinknoise`, Audio Toolbox) serta normalisasi daya
 - [x] Campurkan noise ke *speech* pada SNR 0 dB dan 6 dB
 - [x] Dengarkan (`soundsc`) dan catat perbedaan persepsi
 - [x] Rekam ulang *speech* bersama noise ambient nyata (`my_speech_ambient.wav`, estimasi SNR ~5,7 dB)
@@ -40,7 +40,7 @@
 ### Bagian D: Performance Evaluation
 - [x] Plot perbandingan spektrogram `noisy_speech_white` vs `enhanced_speech_white` (`0 dB` & `6 dB`)
 - [x] Evaluasi kualitas subjektif (audio bersih, noisy, dan hasil filter untuk ketiga jenis noise)
-- [x] Hitung $\text{SNR}_{\text{imp}} = \text{SNR}_{\text{enhanced}} - \text{SNR}_{\text{noisy}}$ (White `+3,63 / +3,67 dB`, Pink `+2,70 / +2,75 dB`, Ambient `+3,12 dB`)
+- [x] Hitung $\text{SNR}_{\text{imp}} = \text{SNR}_{\text{enhanced}} - \text{SNR}_{\text{noisy}}$ (White `+3,63 / +3,67 dB`, Pink `+3,60 / +3,61 dB`, Ambient `+3,12 dB`)
 
 ### Laporan & Pengumpulan
 - [ ] Pendahuluan

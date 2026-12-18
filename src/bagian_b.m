@@ -24,14 +24,8 @@ rng(42); % kunci random seed biar hasil noise-nya gak berubah-ubah tiap di-run
 % white noise: spektrumnya rata di semua frekuensi, langsung pakai randn
 white_raw = randn(N, 1);
 
-% pink noise: karena Audio Toolbox gak ada, bikin manual lewat FFT
-% prinsipnya daya pink noise ~ 1/f, jadi magnitudanya dikali 1/sqrt(f)
-W = fft(randn(N, 1));
-f_bin = (0:N-1)';
-f_bin(f_bin > N/2) = N - f_bin(f_bin > N/2); % bagian kanan FFT cerminan bagian kiri
-f_hz = f_bin * (Fs / N);
-f_hz(f_hz < 20) = 20; % batasi di 20 Hz (batas bawah pendengaran) biar gak numpuk di infrasonik
-pink_raw = real(ifft(W ./ sqrt(f_hz)));
+% pink noise: daya berbanding terbalik dengan frekuensi (1/f), pakai fungsi pinknoise dari Audio Toolbox
+pink_raw = pinknoise(N, 1);
 pink_raw = pink_raw - mean(pink_raw);
 
 % normalisasi kedua noise biar dayanya jadi tepat = 1 (lebih gampang atur SNR)
