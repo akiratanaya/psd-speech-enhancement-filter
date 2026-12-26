@@ -2,6 +2,26 @@
 
 **Judul:** Peningkatan Kualitas Suara Menggunakan Analisis Spektral dan Filter Digital
 
+## Hasil
+
+Bandpass Butterworth 80-3400 Hz (dipilih N = 4).
+
+| Jenis noise | Peningkatan SNR |
+| --- | --- |
+| White (0 / 6 dB) | +3,63 / +3,67 dB |
+| Pink (0 / 6 dB) | +3,60 / +3,61 dB |
+| Ambient | +3,12 dB |
+
+**Respons filter**
+
+![Respons magnituda dan fasa filter Butterworth](figures/partC_1_filter_response.png)
+
+**Spektrogram sebelum dan sesudah filter (white noise, SNR 0 dB)**
+
+![Spektrogram sebelum dan sesudah filter](figures/partD_1_spectrogram_white_0dB.png)
+
+---
+
 ## Struktur Folder
 
 ```text
